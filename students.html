@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - Ramba Boys Senior School</title>
+    <link rel="stylesheet" href="CSS/students.css">
+</head>
+<body>
+    <header>
+        <h1><i>Ramba Boys Senior School</i></h1>
+        <img src="IMAGES/school logo.jpeg" alt="School logo" width=150>
+        <p><i>Knowledge for Service</i></p>
+        <h1>Student Portal</h1>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="academics.html">Academics</a>
+        <a href="news.html">News</a>
+        <a href="calendar.html">Calendar</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="alumni.html">Alumni</a>
+        <a href="management.html">Management</a>
+        <a href="chaplaincy.html">Chaplaincy</a>
+        <a href="students.html" class="active">Students</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <main class="container">
+        <!-- 1. AUTHENTICATION SECTION (Sign In & Sign Up) -->
+        <section id="auth-section" class="auth-wrapper">
+            <!-- Sign In Box -->
+            <div id="signin-box" class="auth-card">
+                <h2>Student Sign In</h2>
+                <form onsubmit="enterPortal(event)">
+                    <label for="adm-no">Admission Number</label>
+                    <input type="text" id="adm-no" placeholder="e.g., RBSS/2024/0142" required>
+
+                    <label for="signin-pass">Password</label>
+                    <input type="password" id="signin-pass" placeholder="Enter password" required>
+
+                    <button type="submit" class="btn-primary">Sign In</button>
+                </form>
+                <p class="switch-text">
+                    Don't have an account? <a href="#" onclick="toggleAuth('signup')">Sign Up</a>
+                </p>
+            </div>
+
+            <!-- Sign Up Box -->
+            <div id="signup-box" class="auth-card hidden">
+                <h2>Student Sign Up</h2>
+                <form onsubmit="enterPortal(event)">
+                    <label for="full-name">Full Name</label>
+                    <input type="text" id="full-name" placeholder="Enter your full name" required>
+
+                    <label for="new-adm">Admission Number</label>
+                    <input type="text" id="new-adm" placeholder="e.g., RBSS/2024/0142" required>
+
+                    <label for="stream">Form &amp Stream</label>
+                    <select id="stream" required>
+                        <option value="">-- Select Stream --</option>
+                        <option value="Form 3 White">Form 3 White</option>
+                        <option value="Form 3 Orange">Form 3 Orange</option>
+                        <option value="Form 3 Red">Form 3 Red</option>
+                        <option value="Form 3 Blue">Form 3 Blue</option>
+                        <option value="Form 3 Yellow">Form 3 Yellow</option>
+                        <option value="Form 3 Green">Form 3 Green</option>
+                        <option value="Form 3 Pink">Form 3 Pink</option>
+                        <option value="Form 3 Amber">Form 3 Amber</option>
+                    </select>
+
+                    <label for="signup-pass">Create Password</label>
+                    <input type="password" id="signup-pass" placeholder="Create a strong password" required>
+
+                    <button type="submit" class="btn-primary">Create Account</button>
+                </form>
+                <p class="switch-text">
+                    Already have an account? <a href="#" onclick="toggleAuth('signin')">Sign In</a>
+                </p>
+            </div>
+        </section>
+
+        <!-- STUDENT PORTAL CONTENT -->
+        <div id="portal-content">
+            <div class="portal-topbar">
+                <span>Logged in as: <strong>Student (Form 3 Orange)</strong></span>
+                <button class="btn-outline" onclick="signOut()">Sign Out</button>
+            </div>
+
+            <!-- 2. DASHBOARD SECTION -->
+            <section class="portal-section">
+                <div class="welcome-banner">
+                    <h2>Welcome Back, Antonny Otieno!</h2>
+                    <p>Admission No: <strong>11502</strong> | Form 3 Orange</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Current Session Progress -->
+                    <div class="dash-card">
+                        <h3>Current Session Progress</h3>
+                        <p class="highlight-text">Term III 2026</p>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" style="width: 74%;">74%</div>
+                        </div>
+                        <p class="sub-note">74% of Term III completed</p>
+                    </div>
+
+                    <!-- Fee Balance -->
+                    <div class="dash-card">
+                        <h3>Fee Balance</h3>
+                        <p class="fee-amount">KES 1,500.00</p>
+                        <p class="sub-note">Term III 2026 Outstanding Balance</p>
+                        <button class="btn-pay" onclick="alert('Redirecting to school fee payment portal (M-Pesa / Bank)...')">Pay Now</button>
+                    </div>
+
+                    <!-- Dormitory Info -->
+                    <div class="dash-card">
+                        <h3>Dormitory Info</h3>
+                        <p class="highlight-text">M.A OGUTU</p>
+                        <p><strong>Cube Number:</strong> Cube 6</p>
+                        <p class="sub-note">Status: Checked In</p>
+                    </div>
+                </div>
+
+                <!-- Subjects Undertaken -->
+                <div class="sub-card">
+                    <h3>Subjects Undertaken by the Student</h3>
+                    <div class="subject-tags">
+                        <span>Mathematics</span>
+                        <span>English</span>
+                        <span>Kiswahili</span>
+                        <span>Biology</span>
+                        <span>Chemistry</span>
+                        <span>Physics</span>
+                        <span>History & Government</span>
+                        <span>Geography</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. ADMISSION SECTION -->
+            <section class="portal-section">
+                <h2>Admission: Student Services</h2>
+                <div class="admission-grid">
+                    <div class="action-card">
+                        <h3>Admission Letter Downloading</h3>
+                        <p>Download and print your official Ramba Boys Senior School admission letter.</p>
+                        <button class="btn-secondary" onclick="alert('Downloading Admission_Letter_RBSS.pdf...')">Download Letter (PDF)</button>
+                    </div>
+
+                    <div class="action-card">
+                        <h3>Dormitory Booking</h3>
+                        <p>Reserve or confirm your house and cube allocation for the upcoming academic term.</p>
+                        <button class="btn-secondary" onclick="alert('Dormitory Booking form opened.')">Book / Update Cube</button>
+                    </div>
+
+                    <div class="action-card">
+                        <h3>Clearance</h3>
+                        <p>Initiate departmental clearance (Library, Laboratory, Boarding, and Accounts).</p>
+                        <button class="btn-secondary" onclick="alert('Clearance request submitted.')">Apply for Clearance</button>
+                    </div>
+
+                    <div class="action-card">
+                        <h3>Deferment</h3>
+                        <p>Submit an official request to defer studies due to medical or personal reasons.</p>
+                        <button class="btn-secondary" onclick="alert('Deferment application form opened.')">Request Deferment</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. ACADEMICS SECTION -->
+            <section class="portal-section">
+                <h2>Academics: Examination Results</h2>
+
+                <!-- Individual Student Results & Ranks -->
+                <div class="rank-summary">
+                    <div class="rank-box">
+                        <span>Rank in Stream (Form 3 Blue)</span>
+                        <strong>4 / 48</strong>
+                    </div>
+                    <div class="rank-box">
+                        <span>Rank in Overall Class (Form 3)</span>
+                        <strong>15 / 192</strong>
+                    </div>
+                    <div class="rank-box">
+                        <span>Mean Grade</span>
+                        <strong>A- (76.4%)</strong>
+                    </div>
+                </div>
+
+                <h3>Individual Results (Term III 2026)</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Marks (%)</th>
+                                <th>Grade</th>
+                                <th>Remarks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Mathematics</td>
+                                <td>84</td>
+                                <td>A</td>
+                                <td>Excellent</td>
+                            </tr>
+                            <tr>
+                                <td>English</td>
+                                <td>74</td>
+                                <td>B+</td>
+                                <td>Very Good</td>
+                            </tr>
+                            <tr>
+                                <td>Kiswahili</td>
+                                <td>71</td>
+                                <td>B+</td>
+                                <td>Good Progress</td>
+                            </tr>
+                            <tr>
+                                <td>Chemistry</td>
+                                <td>78</td>
+                                <td>A-</td>
+                                <td>Very Good</td>
+                            </tr>
+                            <tr>
+                                <td>Physics</td>
+                                <td>80</td>
+                                <td>A</td>
+                                <td>Excellent</td>
+                            </tr>
+                            <tr>
+                                <td>Biology</td>
+                                <td>72</td>
+                                <td>B+</td>
+                                <td>Good</td>
+                            </tr>
+                            <tr>
+                                <td>History & Government</td>
+                                <td>69</td>
+                                <td>B</td>
+                                <td>Aim Higher</td>
+                            </tr>
+                            <tr>
+                                <td>Geography</td>
+                                <td>83</td>
+                                <td>A</td>
+                                <td>Excellent</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Stream Rankings & Overall Form 3 Results -->
+                <div class="academics-two-col">
+                    <div class="sub-card">
+                        <h3>Stream Rankings (Form 3)</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Position</th>
+                                    <th>Stream</th>
+                                    <th>Mean Score</th>
+                                    <th>Mean Grade</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>Form 3 Orange</td>
+                                    <td>8.92</td>
+                                    <td>B</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>Form 3 White</td>
+                                    <td>8.65</td>
+                                    <td>B</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>Form 3 Amber</td>
+                                    <td>8.34</td>
+                                    <td>B-</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>Form 3 Blue</td>
+                                    <td>8.10</td>
+                                    <td>B-</td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>Form 3 Pink</td>
+                                    <td>7.85</td>
+                                    <td>C+</td>
+                                </tr>
+                                <tr>
+                                    <td>6</td>
+                                    <td>Form 3 Yellow</td>
+                                    <td>7.60</td>
+                                    <td>C+</td>
+                                </tr>
+                                <tr>
+                                    <td>7</td>
+                                    <td>Form 3 Green</td>
+                                    <td>7.52</td>
+                                    <td>C+</td>
+                                </tr>
+                                <tr>
+                                    <td>8</td>
+                                    <td>Form 3 Red</td>
+                                    <td>7.48</td>
+                                    <td>C</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="sub-card">
+                        <h3>Overall Results of the Whole Class (Form 3)</h3>
+                        <ul class="overall-list">
+                            <li><strong>Total Candidates:</strong> 192 Students</li>
+                            <li><strong>Overall Class Mean Score:</strong> 8.06 Points</li>
+                            <li><strong>Overall Class Mean Grade:</strong> B-(Minus)</li>
+                            <li><strong>Top Student (Form 3):</strong>Okoth Evans– Form 3 White (Mean: 84.8% / A)</li>
+                            <li><strong>University Entry Pass Rate (C+ & Above):</strong> 86.5%</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy 2026 Ramba Boys Senior School. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function toggleAuth(mode) {
+            const signinBox = document.getElementById('signin-box');
+            const signupBox = document.getElementById('signup-box');
+            if (mode === 'signup') {
+                signinBox.classList.add('hidden');
+                signupBox.classList.remove('hidden');
+            } else {
+                signupBox.classList.add('hidden');
+                signinBox.classList.remove('hidden');
+            }
+        }
+
+        function enterPortal(event) {
+            event.preventDefault();
+            document.getElementById('auth-section').classList.add('hidden');
+            document.getElementById('portal-content').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function signOut() {
+            document.getElementById('auth-section').classList.remove('hidden');
+            toggleAuth('signin');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

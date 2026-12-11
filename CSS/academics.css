@@ -1,0 +1,95 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #333;
+    line-height: 1.6;
+}
+
+header {
+    background-color: #003366;
+    color: #fff;
+    text-align: center;
+    padding: 2rem 1rem;
+}
+header h1,
+header .school-name {
+    color:#f39c12;
+}
+
+nav {
+    background-color: #002244;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0.5rem;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    padding: 0.75rem 1rem;
+}
+
+nav a:hover, nav a.active {
+    background-color: #f39c12;
+    color: #002244;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.curriculum-overview {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+}
+
+.curriculum-overview h2, .subjects-section h2 {
+    color: #003366;
+    margin-bottom: 1rem;
+}
+
+.subject-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+.subject-card {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-top: 4px solid #f39c12;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+}
+
+.subject-card h3 {
+    color: #003366;
+    margin-bottom: 0.75rem;
+}
+
+.subject-card ul {
+    list-style-type: square;
+    margin-left: 1.2rem;
+}
+
+footer {
+    background-color: #002244;
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 3rem;
+}

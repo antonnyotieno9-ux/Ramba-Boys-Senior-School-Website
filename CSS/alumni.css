@@ -1,0 +1,112 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #333;
+    line-height: 1.6;
+}
+.school-header {
+    background: linear-gradient(to bottom, #050b20, #101b3a);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.school-header h1 {
+    color: #c03945;
+    font-size: 36px;
+    font-style: italic;
+    margin-bottom: 15px;
+}
+
+.logo {
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+}
+
+.motto {
+    font-style: italic;
+    margin: 15px 0;
+    font-size: 18px;
+}
+
+.school-header h2 {
+    color: #e87528;
+    font-size: 36px;
+    margin: 15px 0 0;
+}
+
+nav {
+    background-color: #002244;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0.5rem;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    padding: 0.75rem 1rem;
+}
+
+nav a:hover, nav a.active {
+    background-color: #f39c12;
+    color: #002244;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.alumni-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.alumni-card {
+    background: #fff;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+}
+
+.alumni-card img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1rem;
+    border: 3px solid #003366;
+}
+
+.alumni-card h3 {
+    color: #003366;
+}
+
+.grad-year {
+    color: #d35400;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+}
+
+footer {
+    background-color: #002244;
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 3rem;
+}

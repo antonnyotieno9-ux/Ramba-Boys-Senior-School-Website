@@ -1,0 +1,123 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #333;
+    line-height: 1.6;
+}
+
+header {
+    background-color: #003366;
+    color: #fff;
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+header h1,
+header .school-name {
+    color: #f39c12;
+}
+
+header .motto,
+header p.motto {
+    color: #90caf9;
+    font-style: italic;
+}
+
+header h2,
+header .page-title {
+    color: #ffffff;
+}
+
+header p:last-child,
+header .subtitle {
+    color: #e0e6ed;
+}
+
+nav {
+    background-color: #002244;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0.5rem;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    padding: 0.75rem 1rem;
+}
+
+nav a:hover, nav a.active {
+    background-color: #f39c12;
+    color: #002244;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+.container {
+    max-width: 950px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.group-card {
+    background: #fff;
+    padding: 1.8rem;
+    border-radius: 8px;
+    border-left: 5px solid #f39c12;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+}
+
+.patron-photo {
+    flex-shrink: 0;
+}
+
+.patron-photo img {
+    width: 150px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 3px solid #003366;
+    display: block;
+}
+
+.group-details h2 {
+    color: #003366;
+    margin-bottom: 0.75rem;
+}
+
+.schedule {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #eee;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+footer {
+    background-color: #002244;
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 3rem;
+}
+
+/* Stacks image above text on small mobile screens */
+@media (max-width: 600px) {
+    .group-card {
+        flex-direction: column;
+        text-align: center;
+    }
+}

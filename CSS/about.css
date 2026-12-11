@@ -1,0 +1,133 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #333;
+    line-height: 1.6;
+}
+
+header {
+    background-color: #003366;
+    color: #fff;
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+header h1,
+header .school-name {
+    color:#f39c12
+}
+
+nav {
+    background-color: #002244;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0.5rem;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    padding: 0.75rem 1rem;
+}
+
+nav a:hover, nav a.active {
+    background-color: #f39c12;
+    color: #002244;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.box {
+    background: #fff;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+    border-left: 5px solid #003366;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+}
+
+.box h2 {
+    color: #003366;
+    margin-bottom: 0.75rem;
+}
+
+.grid-two {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+ul {
+    margin-left: 1.5rem;
+}
+
+.leader-card {
+    background-color: #f9fbfd;
+    padding: 1.25rem;
+    margin-top: 1.25rem;
+    border-radius: 8px;
+    border: 1px solid #e1e8ed;
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    gap: 1.5rem;
+}
+.leader-photo {
+    flex-shrink: 0;
+}
+
+.leader-photo img {
+    width: 140px;
+    height: 165px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 3px solid #003366;
+    display: block;
+}
+
+.leader-details {
+    flex: 1;
+}
+
+.leader-details h3 {
+    color: #003366;
+    margin-bottom: 0.4rem;
+}
+
+.leader-name {
+    color: #d35400;
+    margin-bottom: 0.5rem;
+    font-size: 0.98rem;
+}
+
+@media (max-width: 600px) {
+    .leader-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+.leader-card h3 {
+    color: #d35400;
+    margin-bottom: 0.4rem;
+}
+}
+footer {
+    background-color: #002244;
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 2rem;
+}
