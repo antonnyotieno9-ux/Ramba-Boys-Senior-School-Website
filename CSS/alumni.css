@@ -10,38 +10,56 @@ body {
     color: #333;
     line-height: 1.6;
 }
-.school-header {
-    background: linear-gradient(to bottom, #050b20, #101b3a);
-    color: white;
+
+/* Center-Aligned Header */
+header {
+    background: #003366;
+    color: #ffffff;
     text-align: center;
-    padding: 35px 15px;
+    padding: 2.2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
 }
 
-.school-header h1 {
-    color: #c03945;
-    font-size: 36px;
+header h1 {
+    font-size: 2rem;
+    color: #f39c12;
+    text-align: center;
+}
+
+header .school-logo {
+    width: 100px;
+    height: auto;
+    margin: 0.5rem auto;
+    display: block;
+    border-radius: 6px;
+}
+
+header .motto {
     font-style: italic;
-    margin-bottom: 15px;
+    color: #90caf9;
+    font-size: 1rem;
+    text-align: center;
 }
 
-.logo {
-    width: 140px;
-    height: 140px;
-    object-fit: contain;
+header h2 {
+    font-size: 1.75rem;
+    color: #ffffff;
+    margin-top: 0.4rem;
+    text-align: center;
 }
 
-.motto {
-    font-style: italic;
-    margin: 15px 0;
-    font-size: 18px;
+header .subtitle {
+    color: #e0e6ed;
+    font-size: 0.98rem;
+    max-width: 700px;
+    text-align: center;
 }
 
-.school-header h2 {
-    color: #e87528;
-    font-size: 36px;
-    margin: 15px 0 0;
-}
-
+/* Navigation */
 nav {
     background-color: #002244;
     display: flex;
@@ -51,9 +69,10 @@ nav {
 }
 
 nav a {
-    color: #fff;
+    color: #ffffff;
     text-decoration: none;
     padding: 0.75rem 1rem;
+    font-size: 0.95rem;
 }
 
 nav a:hover, nav a.active {
@@ -63,24 +82,25 @@ nav a:hover, nav a.active {
     border-radius: 4px;
 }
 
+/* Alumni Cards Grid */
 .container {
-    max-width: 1050px;
-    margin: 2rem auto;
+    max-width: 1150px;
+    margin: 2.5rem auto;
     padding: 0 1rem;
 }
 
 .alumni-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.8rem;
 }
 
 .alumni-card {
-    background: #fff;
+    background: #ffffff;
     padding: 2rem 1.5rem;
     text-align: center;
     border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
 .alumni-card img {
@@ -88,24 +108,34 @@ nav a:hover, nav a.active {
     height: 120px;
     border-radius: 50%;
     object-fit: cover;
-    margin-bottom: 1rem;
+    margin: 0 auto 1rem auto;
+    display: block;
     border: 3px solid #003366;
 }
 
 .alumni-card h3 {
     color: #003366;
+    font-size: 1.2rem;
+    margin-bottom: 0.25rem;
 }
 
 .grad-year {
     color: #d35400;
     font-weight: bold;
     font-size: 0.9rem;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.9rem;
 }
 
+.alumni-card p:last-child {
+    font-size: 0.94rem;
+    color: #444;
+    line-height: 1.65;
+}
+
+/* Footer */
 footer {
     background-color: #002244;
-    color: white;
+    color: #ffffff;
     text-align: center;
     padding: 1.5rem;
     margin-top: 3rem;
